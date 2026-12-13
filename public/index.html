@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarsWalk Atlas: plan a Marswalk with NASA data</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div><h1>MarsWalk Atlas</h1><p>Real NASA Mars maps, a live Mars clock and a route checker, in one view. Pick a site, click the map to lay out an EVA, and see if the crew gets home before sunset.</p></div>
+<label class="site">Site <select id="site" aria-label="Choose a site"></select></label></header>
+<main>
+<section class="mapcol"><div id="map" aria-label="Map of Mars"></div>
+<div class="actions"><button id="undo" class="g">Undo point</button><button id="clr" class="g">Clear route</button><button id="demo">Suggested route</button><span id="msg" role="status"></span></div>
+<p class="note" id="siteWhy"></p></section>
+<aside>
+<section><h2>Mars clock <small id="clockSite"></small></h2><div id="clock">Loading…</div></section>
+<section><h2>EVA check</h2>
+<div class="inputs"><label>Start (local solar time) <input id="start" type="number" min="0" max="24" step="0.5" value="9"></label>
+<label>Walking speed (km/h) <input id="speed" type="number" min="0.5" max="6" step="0.5" value="2.5"></label>
+<label>EVA limit (h) <input id="limit" type="number" min="1" max="12" step="1" value="8"></label></div>
+<div id="stats"></div><p id="verdict" class="verdict"></p></section>
+<section><h2>Imagery</h2><div class="inputs"><label>Source <select id="imgsrc"><option value="site">NASA library (this site)</option><option value="perseverance">Perseverance latest</option><option value="curiosity">Curiosity latest</option></select></label></div><div id="photos" class="photos">Loading…</div><small id="photoNote"></small></section>
+<section><h2>Data behind the map</h2><ul class="src"><li>Basemaps: NASA/JPL Mars Trek (MOLA elevation, Viking colour)</li><li>Rover path: NASA Mars 2020 traverse (MMGIS)</li><li>Imagery: Mars Rover Photos and NASA Image Library APIs</li><li>Mars time and season: Mars24 algorithm (Allison and McEwen)</li><li>Mineral hints: CRISM-based science targets (illustrative)</li></ul></section>
+</aside></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script></body></html>

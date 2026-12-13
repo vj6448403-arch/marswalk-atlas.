@@ -1,0 +1,1 @@
+{"name":"marswalk-atlas","version":"2.0.0","description":"Layered NASA-data Marswalk planner: real Mars Trek tiles, Mars clock and daylight, EVA route analysis, rover imagery","main":"server.js","scripts":{"start":"node server.js","test":"node test.js"},"engines":{"node":">=18"},"dependencies":{"express":"^4.19.2"},"license":"MIT"}
